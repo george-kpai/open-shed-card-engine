@@ -41,4 +41,5 @@ Then('the simulated state should be unchanged with zero executed moves', async f
   assert.deepEqual(state, this.initialState);
   assert.equal(state.executedMoves, 0);
   assert.equal(await this.page.locator('#moves').textContent(), '0');
+  assert.equal(await this.page.locator('#revision').textContent(), String(state.view.revision), 'Displayed revision must match the unchanged simulated state.');
 });
