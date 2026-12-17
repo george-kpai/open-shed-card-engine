@@ -1,4 +1,6 @@
 export function maySwitch({acknowledged,expectedHash,actualHash}) {
-  // Intentional learner bug: a confirmation does not prove matching content.
-  return acknowledged===true;
+  const validHash = value => typeof value === 'string' && value.length === 64 && /^[0-9a-f]{64}$/.test(value);
+  return acknowledged === true &&
+    validHash(expectedHash) && validHash(actualHash) &&
+    expectedHash === actualHash;
 }
