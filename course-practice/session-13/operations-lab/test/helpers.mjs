@@ -1,0 +1,3 @@
+import {mkdtemp,rm} from 'node:fs/promises';import {tmpdir} from 'node:os';import path from 'node:path';import {createLab} from '../src/lab.mjs';
+export const input=(key='fixture-0001',client='learner-a',fault='none')=>({client,key,questionId:'players',fixtureId:'red-turn',fault});
+export async function fixture(t){const dir=await mkdtemp(path.join(tmpdir(),'open-shed-operations-test-'));let now=1700000000000;const file=path.join(dir,'state.sqlite');const lab=await createLab(file,{clock:()=>now});let closed=false;t.after(async()=>{if(!closed)lab.close();await rm(dir,{recursive:true,force:true});});return {lab,file,advance:ms=>now+=ms,clock:()=>now,close:()=>{lab.close();closed=true;}};}

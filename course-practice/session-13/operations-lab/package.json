@@ -1,0 +1,1 @@
+{"name":"open-shed-operations-lab","version":"1.0.0","private":true,"type":"module","engines":{"node":"22.14.0"},"scripts":{"start":"node server.mjs","test":"node --test test/*.test.mjs","rehearse":"node scripts/rehearse.mjs"}}
